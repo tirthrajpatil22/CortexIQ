@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Backend secrets
+backend/.env
+.env
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.env.local
+
+# Local runtime data (DB, vector index, uploaded docs, cache snapshots)
+backend/data/
+data/chroma_db/
+data/cortexiq.db
+data/documents/
+*.db
+
+# Academic reports, presentations, paper, & helper scripts (not part of app source)
+*.docx
+*.pptx
+report_assets/
+paper/
+scripts/
+experiments/
+CORTEXIQ_MASTER.md
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+
+# IDE
+.vscode/settings.json
+.idea/
+*.iml
+
+# Torch cache
+.cache/

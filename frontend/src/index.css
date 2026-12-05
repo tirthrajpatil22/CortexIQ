@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+
+  body {
+    @apply bg-neutral-50 text-neutral-800 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-800;
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-neutral-100; }
+  ::-webkit-scrollbar-thumb { @apply bg-neutral-300 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-neutral-400; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           bg-brand-500 text-white text-sm font-medium
+           hover:bg-brand-600 active:bg-brand-700
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           bg-transparent text-neutral-600 text-sm font-medium
+           hover:bg-neutral-100 active:bg-neutral-200
+           transition-colors duration-150;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg
+           bg-red-50 text-red-600 text-sm font-medium
+           hover:bg-red-100 transition-colors duration-150;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-neutral-200 shadow-card;
+  }
+
+  .input {
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-neutral-200
+           text-sm text-neutral-800 placeholder-neutral-400
+           bg-white outline-none
+           focus:border-brand-400 focus:shadow-input
+           transition duration-150;
+  }
+
+  .badge-hit {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200;
+  }
+
+  .badge-assisted {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200;
+  }
+
+  .badge-miss {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-violet-50 text-violet-700 border border-violet-200;
+  }
+
+  .badge-guardrail {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900
+           transition-colors duration-150 cursor-pointer;
+  }
+
+  .sidebar-link.active {
+    @apply bg-brand-50 text-brand-700;
+  }
+}
+
+/* Markdown prose in chat */
+.prose-chat p { @apply mb-3 last:mb-0 leading-relaxed; }
+.prose-chat strong { @apply font-semibold text-neutral-900; }
+.prose-chat ul { @apply list-disc pl-5 mb-3 space-y-1; }
+.prose-chat ol { @apply list-decimal pl-5 mb-3 space-y-1; }
+.prose-chat code {
+  @apply font-mono text-xs bg-neutral-100 text-brand-700 px-1.5 py-0.5 rounded;
+}
+.prose-chat pre { @apply bg-neutral-100 rounded-xl p-4 overflow-x-auto mb-3; }
+.prose-chat pre code { @apply bg-transparent p-0 text-neutral-800; }
+.prose-chat blockquote {
+  @apply border-l-4 border-brand-300 pl-4 text-neutral-600 italic mb-3;
+}
+
+/* Chat message typing animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: currentColor;
+  margin-left: 2px;
+  vertical-align: middle;
+  animation: blink 1s step-end infinite;
+}
+
+/* Smooth skeleton loader */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f1f3f8 25%, #e5e8f0 50%, #f1f3f8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
